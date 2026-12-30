@@ -1,14 +1,16 @@
+import Link from "next/link";
 import Image from "next/image";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import WorkGrid from "@/components/WorkGrid";
-import StarSculpture from "@/components/StarSculpture";
+import Desk from "@/components/Desk";
 import {
   capabilities,
   certifications,
   education,
   experiences,
   profile,
+  works,
 } from "@/data/portfolioData";
 import styles from "./page.module.css";
 
@@ -21,47 +23,52 @@ export default function Home() {
           className={`shell ${styles.hero}`}
           aria-labelledby="intro-title"
         >
-          <div className={styles.heroCopy}>
+          <div className={styles.identity}>
             <p className={styles.hello}>Hello, I’m</p>
             <h1 id="intro-title" className={styles.name}>
               Devy Relliani<span>.</span>
             </h1>
-            <ul className={styles.disciplines} aria-label="Areas of work">
-              {profile.disciplines.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <p className={styles.intro}>{profile.introduction}</p>
-            <a href="#work" className="text-link">
-              View selected work{" "}
-              <span className="arrow" aria-hidden="true">
-                ↓
-              </span>
-            </a>
           </div>
-          <div className={styles.heroAccent}>
-            <StarSculpture />
+          <Desk />
+          <div className={styles.pitch}>
+            <p className={styles.disciplines}>
+              Product QA &amp; Business Analysis
+            </p>
+            <p className={styles.intro}>{profile.introduction}</p>
+            <div className={styles.actions}>
+              <a href="#work" className={styles.cta}>
+                Selected work <span aria-hidden="true">↓</span>
+              </a>
+              <a href="#contact" className="text-link">
+                Get in touch ↗
+              </a>
+            </div>
           </div>
         </section>
-
+        <dl className={`shell ${styles.numbers}`}>
+          <div>
+            <dt>Products tested</dt>
+            <dd>02</dd>
+          </div>
+          <div>
+            <dt>EV transactions analysed</dt>
+            <dd>39,349</dd>
+          </div>
+          <div>
+            <dt>Specialists led</dt>
+            <dd>21</dd>
+          </div>
+        </dl>
         <section
           id="work"
           className={`shell ${styles.work}`}
           aria-labelledby="work-title"
         >
-          <div className={styles.sectionHeading}>
-            <div>
-              <p className="eyebrow">01 / Portfolio</p>
-              <h2 id="work-title">Selected work</h2>
-            </div>
-            <p className={styles.sectionIntro}>
-              Product testing, business reporting, creative leadership, and
-              illustration.
-            </p>
-          </div>
+          <h2 id="work-title" className={styles.selected}>
+            Selected <em>work</em>
+          </h2>
           <WorkGrid />
         </section>
-
         <section
           id="about"
           className={styles.about}
@@ -132,19 +139,32 @@ export default function Home() {
             </a>
           </div>
           <div className={styles.timeline}>
-            {experiences.map((experience) => (
-              <article
-                key={experience.company}
-                className={styles.experienceRow}
-              >
-                <p className={styles.period}>{experience.period}</p>
-                <div className={styles.job}>
-                  <h3>{experience.company}</h3>
-                  <p className={styles.role}>{experience.role}</p>
-                  <p>{experience.detail}</p>
-                </div>
-              </article>
-            ))}
+            {experiences.map((experience) => {
+              const project = works.find(
+                (work) => work.company === experience.company,
+              );
+              return (
+                <article
+                  key={experience.company}
+                  className={styles.experienceRow}
+                >
+                  <p className={styles.period}>{experience.period}</p>
+                  <div className={styles.job}>
+                    <h3>
+                      {project ? (
+                        <Link href={`/work/${project.slug}`}>
+                          {experience.company} ↗
+                        </Link>
+                      ) : (
+                        experience.company
+                      )}
+                    </h3>
+                    <p className={styles.role}>{experience.role}</p>
+                    <p>{experience.detail}</p>
+                  </div>
+                </article>
+              );
+            })}
           </div>
           <div className={styles.education}>
             <div>

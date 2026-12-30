@@ -1,84 +1,90 @@
-"use client";
-
 import Link from "next/link";
-import { useState } from "react";
 import { works } from "@/data/portfolioData";
-import ProjectCover from "./ProjectCover";
+import { projectMedia } from "@/data/portfolioMedia";
+import Image from "next/image";
+import CheckoutLab from "./CheckoutLab";
 import styles from "./WorkGrid.module.css";
 
-const filters = [
-  { key: "all", label: "All work", count: "04" },
-  { key: "product", label: "Product & data", count: "02" },
-  { key: "creative", label: "Creative", count: "02" },
-] as const;
-type Filter = (typeof filters)[number]["key"];
-
 export default function WorkGrid() {
-  const [filter, setFilter] = useState<Filter>("all");
-  const selected = works.filter(
-    (work) =>
-      filter === "all" ||
-      (filter === "product"
-        ? ["qa", "analytics"].includes(work.theme)
-        : ["creative", "illustration"].includes(work.theme)),
-  );
+  const byTheme = Object.fromEntries(works.map((work) => [work.theme, work]));
+  const {
+    qa,
+    analytics: pln,
+    creative: its,
+    illustration: commission,
+  } = byTheme;
+  const report = projectMedia[pln.slug].gallery[1];
+  const art = projectMedia[its.slug].gallery.slice(0, 4);
   return (
-    <>
-      <div
-        className={styles.filters}
-        role="group"
-        aria-label="Filter selected work"
-      >
-        {filters.map((item) => (
-          <button
-            key={item.key}
-            type="button"
-            aria-pressed={filter === item.key}
-            aria-controls="work-grid"
-            onClick={() => setFilter(item.key)}
-            className={filter === item.key ? styles.active : ""}
-          >
-            {item.label}
-            <span className={styles.count} aria-hidden="true">
-              {item.count}
-            </span>
-          </button>
-        ))}
-      </div>
-      <p className="sr-only" aria-live="polite">
-        Showing {selected.length}{" "}
-        {filter === "all"
-          ? ""
-          : filter === "product"
-            ? "product and data "
-            : "creative "}
-        projects.
-      </p>
-      <div id="work-grid" className={styles.grid}>
-        {selected.map((work) => (
-          <article
-            key={work.slug}
-            className={styles.card}
-            data-work={work.slug}
-          >
-            <Link href={`/work/${work.slug}`} className={styles.link}>
-              <div className={styles.visual}>
-                <ProjectCover work={work} />
-              </div>
-              <div className={styles.meta}>
-                <span>{work.company}</span>
-                <span>{work.year}</span>
-              </div>
-              <h3>{work.title}</h3>
-              <p className={styles.role}>{work.role}</p>
-              <p className={styles.summary}>{work.summary}</p>
-              <span className={styles.read}>
-                Read the overview <span aria-hidden="true">↗</span>
-              </span>
-            </Link>
-          </article>
-        ))}
-      </div>
-    </>
+    <div className={styles.grid}>
+      <article className={styles.feature} data-work={qa.slug}>
+        <div>
+          <p className="eyebrow">01 / {qa.company} · Product QA</p>
+          <h3>{qa.title}</h3>
+          <p>{qa.summary}</p>
+          <Link href={`/work/${qa.slug}`} className="text-link">
+            See my testing approach ↗
+          </Link>
+        </div>
+        <CheckoutLab />
+      </article>
+      <article data-work={pln.slug}>
+        <Link className={styles.card} href={`/work/${pln.slug}`}>
+          <div className={styles.report}>
+            <div>
+              <p className="eyebrow">December 2025</p>
+              <strong>39,349</strong>
+              EV charging transactions
+            </div>
+            <Image
+              src={report.src}
+              alt={report.alt}
+              width={report.width}
+              height={report.height}
+              sizes="(max-width:760px) 40vw, 240px"
+            />
+          </div>
+          <p className="eyebrow">02 / {pln.company} · Business analysis</p>
+          <h3>{pln.title}</h3>
+          <p>{pln.summary}</p>
+          <span className="text-link">Explore the reports ↗</span>
+        </Link>
+      </article>
+      <article data-work={its.slug}>
+        <div className={styles.art}>
+          {art.map((asset) => (
+            <a
+              href={asset.src}
+              key={asset.src}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`View full illustration in new tab. ${asset.alt}`}
+            >
+              <Image
+                src={asset.src}
+                alt={asset.alt}
+                width={asset.width}
+                height={asset.height}
+                sizes="(max-width:760px) 24vw, 150px"
+              />
+            </a>
+          ))}
+        </div>
+        <Link className={styles.card} href={`/work/${its.slug}`}>
+          <p className="eyebrow">03 / ITS · Creative leadership</p>
+          <h3>{its.title}</h3>
+          <p>{its.summary}</p>
+          <span className="text-link">
+            Meet the team &amp; see illustrations ↗
+          </span>
+        </Link>
+      </article>
+      <article className={styles.credit} data-work={commission.slug}>
+        <p className="eyebrow">Commission · {commission.year}</p>
+        <Link href={`/work/${commission.slug}`}>
+          {commission.title} — project brief ↗
+        </Link>
+      </article>
+    </div>
   );
 }

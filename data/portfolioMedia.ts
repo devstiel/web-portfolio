@@ -77,6 +77,6 @@ export const projectMedia: Record<
       },
     ],
     introduction:
-      "Illustration and team photographs from my creative portfolio. The selection spans my broader ITS work, including illustrations from 2024 before the lead role began.",
+      "Illustrations from my creative portfolio. The selection spans my broader ITS work, including illustrations from 2024 before the lead role began.",
   },
 };

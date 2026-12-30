@@ -3,7 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import ProjectCover from "@/components/ProjectCover";
+import CheckoutLab from "@/components/CheckoutLab";
+import ChargingChart from "@/components/ChargingChart";
+import Image from "next/image";
 import ProjectGallery from "@/components/ProjectGallery";
 import { works } from "@/data/portfolioData";
 import styles from "./work.module.css";
@@ -66,6 +68,45 @@ export default async function WorkPage({
           <h1>{work.title}</h1>
           <p className={styles.summary}>{work.summary}</p>
         </div>
+        {work.theme === "qa" && (
+          <section className={styles.example}>
+            <div>
+              <p className="eyebrow">Independent example</p>
+              <h2>Where would you test a discount?</h2>
+              <p>
+                I start with the word “at least”. An order exactly at the
+                minimum should qualify. Testing one rupiah either side helps
+                isolate the error.
+              </p>
+              <p>
+                This fictional exercise contains an intentional defect. All
+                company test cases and screens remain private.
+              </p>
+            </div>
+            <CheckoutLab />
+          </section>
+        )}
+        {work.theme === "analytics" && <ChargingChart />}
+        {work.theme === "creative" && (
+          <figure className={styles.team}>
+            <Image
+              src="/work/its-team.webp"
+              alt="The ITS social media team in matching shirts"
+              width={1239}
+              height={826}
+              sizes="(max-width: 760px) 92vw, 620px"
+            />
+            <figcaption>
+              I coordinated planning and reviews for the ITS team. Together we
+              produced more than 584 digital assets across five platforms.
+            </figcaption>
+          </figure>
+        )}
+        {work.theme === "illustration" && (
+          <p className={styles.coverCaption}>
+            Commission summary · Original campaign artwork is unavailable here.
+          </p>
+        )}
         <dl className={styles.metadata}>
           <div>
             <dt>My role</dt>
@@ -80,14 +121,16 @@ export default async function WorkPage({
             <dd>{work.tools.join(" · ")}</dd>
           </div>
         </dl>
-        <dl className={styles.facts} aria-label="Project at a glance">
-          {work.facts.map((fact) => (
-            <div key={fact.label}>
-              <dt>{fact.label}</dt>
-              <dd>{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
+        {work.theme !== "qa" && (
+          <dl className={styles.facts} aria-label="Project at a glance">
+            {work.facts.map((fact) => (
+              <div key={fact.label}>
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
         <div className={styles.story}>
           {work.sections.map((section, sectionIndex) => (
             <section
@@ -107,10 +150,6 @@ export default async function WorkPage({
             </section>
           ))}
         </div>
-        <figure>
-          <ProjectCover work={work} large />
-          <figcaption className={styles.coverCaption}>{work.note}</figcaption>
-        </figure>
         <ProjectGallery slug={work.slug} />
         <Link href={`/work/${next.slug}`} className={styles.next}>
           <div>

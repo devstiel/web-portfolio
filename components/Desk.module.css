@@ -1,0 +1,33 @@
+.art {
+  display: block;
+  color: var(--accent);
+  width: min(100%, 30rem);
+  justify-self: end;
+}
+.eyes {
+  transform-origin: 210px 128px;
+  animation: blink 5s infinite;
+}
+.pointer {
+  transition: transform 0.25s ease;
+}
+.art:is(:hover, :focus-visible) .pointer {
+  transform: translate(-12px, -14px);
+}
+@keyframes blink {
+  0%,
+  46%,
+  50%,
+  100% {
+    transform: scaleY(1);
+  }
+  48% {
+    transform: scaleY(0.08);
+  }
+}
+@media (max-width: 760px) {
+  .art {
+    width: clamp(76px, 24vw, 128px);
+    grid-area: 1 / 2;
+  }
+}

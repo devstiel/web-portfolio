@@ -1,6 +1,6 @@
 # Devy Relliani — portfolio
 
-A personal portfolio for Devy Relliani Saffiyah, built with Next.js App Router, React, TypeScript, and CSS Modules. The cream and burgundy layout combines readable project summaries, original work samples, typographic covers, and a small optional terminal.
+A personal portfolio for Devy Relliani Saffiyah, built with Next.js App Router, React, TypeScript, and CSS Modules. The cream and burgundy layout combines readable project summaries, original work samples, an interactive checkout exercise and charging chart, and a small optional terminal.
 
 ## Run locally
 
@@ -23,7 +23,7 @@ For deployment, set `NEXT_PUBLIC_SITE_URL` to the site's actual absolute URL so 
 
 ## Pages and behaviour
 
-- `/`: introduction, filterable selected work, About, capabilities, visible experience summaries, education, scholarships, and contact.
+- `/`: introduction, featured QA playground and selected work, About, capabilities, visible experience summaries, education, scholarships, and contact.
 - `/work/[slug]`: four statically generated work overviews. Each has role and timing, context and deliverables, carefully attributed figures, and a link to the next project. Unknown slugs return a 404.
 - `/terminal`: optional keyboard portfolio index. Supports `about`, `work`, `experience`, `skills`, `contact`, `cv`, `help`, and `clear`, as well as company names. Up/down browse session command history. History is in memory and resets on reload.
 - `/api/chat`: retained as a compatibility endpoint, now a deterministic local lookup using the same public content. Accepts `{ "prompt": "contact" }`. Invalid JSON/prompts return 400; bodies over 2,000 characters return 413. Prompts are limited to 500 characters. No external model calls or secret keys are used.
@@ -55,25 +55,28 @@ Dates marked Present reflect the supplied September 2026 CV. Review them when up
 
 ## Project visuals
 
-`components/ProjectCover.tsx` uses original PLN reporting visuals and ITS illustrations extracted from the supplied creative portfolio. `components/ProjectGallery.tsx` displays captioned samples with links to full images. `data/portfolioMedia.ts` records dimensions, alternative text, and captions; `public/work/` contains eight WebP assets. A source portrait also appears in About.
+`components/WorkGrid.tsx` uses original PLN reporting visuals and ITS illustrations extracted from the supplied creative portfolio. `components/ProjectGallery.tsx` displays captioned samples with links to full images. `data/portfolioMedia.ts` records dimensions, alternative text, and captions; `public/work/` contains eight WebP assets. A source portrait also appears in About.
 
-Sampoerna and Team Liquid retain typographic introductions because their original work samples were not included in this presentation. The PLN gallery distinguishes November and December reporting snapshots. ITS illustrations span the broader creative involvement, including work before the lead role. See [source mapping and reveal notes](docs/portfolio-reveals.md).
+The checkout playground uses a fictional discount rule with a deliberate boundary bug. Team Liquid appears as a commission brief without original artwork. The PLN gallery distinguishes November and December reporting snapshots. ITS illustrations span the broader creative involvement, including work before the lead role. See [source mapping and reveal notes](docs/portfolio-reveals.md).
 
 ## Design and structure
 
 - `app/globals.css`: parchment, warm ink, and burgundy colour tokens, shared layout, focus and reduced-motion defaults.
 - `app/page.tsx` and `app/page.module.css`: homepage composition.
-- `components/WorkGrid.tsx`: client-side work filters and navigable project cards.
-- `components/StarSculpture.tsx`, `components/star-scene.ts`: deferred Three.js hero sculpture and its graphics lifecycle. `data/starShape.ts` shares the outline with the flat star.
+- `components/WorkGrid.tsx`: featured work, original illustrations and commission credit.
+- `components/Desk.tsx`: original SVG terminal link.
+- `components/CheckoutLab.tsx` and `components/ChargingChart.tsx`: interactive test cases and monthly PLN report data.
 - `app/work/[slug]/`: work pages and metadata.
 - `components/SiteHeader.tsx`, `SiteFooter.tsx`: shared navigation, contact, CV, and social links.
 - `docs/portfolio-research.md`: pre-redesign research and audit. Its measurements describe the previous site.
 
-The former gamified dashboard, fictional résumé, skill levels, sound system, and model-backed chatbot were replaced. The terminal remains an optional footer link and uses the same factual data as the visible pages. Interface motion uses CSS and native browser APIs; the hero sculpture loads Three.js separately.
+The former gamified dashboard, fictional résumé, skill levels, sound system, and model-backed chatbot were replaced. The terminal remains an optional footer link and uses the same factual data as the visible pages. Interface motion uses CSS and native browser APIs; the illustrated computer links to the terminal.
 
 ## Verification
 
-The current [readability update](docs/portfolio-readability.md) simplifies the hero, aligns work cards, increases text sizes, and puts project explanations before large visuals. Essential text is static and experience summaries are visible immediately. The earlier motion and preview documents below describe historical versions; they are not visual verification of the current layout.
+The [December audit](docs/portfolio-audit-2026-12.md) documents the starting point for the QA and business analysis redesign. The following notes describe previous versions.
+
+The earlier [readability update](docs/portfolio-readability.md) simplifies the hero, aligns work cards, increases text sizes, and puts project explanations before large visuals. Essential text is static and experience summaries are visible immediately. The earlier motion and preview documents below describe historical versions; they are not visual verification of the current layout.
 
 The earlier redesign passed production build, lint, 17 browser flow checks, and the tested automated accessibility rules. See [verification notes and previews](docs/portfolio-redesign.md) for the scope, evidence, and remaining content limitations.
 
@@ -89,6 +92,6 @@ The latest [parchment and burgundy palette](docs/portfolio-colour.md) replaces t
 
 The [follow-up review](docs/portfolio-review.md) fixes horizontal overflow with increased text spacing and settles work-filter animations when a project receives keyboard focus. It checks all six pages with spacing overrides in Chromium, Firefox, and WebKit, along with mobile section links, landscape layout, contrast, and the existing browsing and reveal checks.
 
-Run lint and the production build after content or layout changes. Browser checks should cover desktop and mobile widths, all work filters and work pages, keyboard navigation, visible experience summaries, CV delivery, clipboard feedback, and terminal commands. Compare the downloaded CV to the source PDF. Check both reduced motion and the page without JavaScript; do not equate a passing build with visual or accessibility verification.
+Run lint and the production build after content or layout changes. Browser checks should cover desktop and mobile widths, the checkout scenarios, monthly chart and work pages, keyboard navigation, visible experience summaries, CV delivery, clipboard feedback, and terminal commands. Compare the downloaded CV to the source PDF. Check both reduced motion and the page without JavaScript; do not equate a passing build with visual or accessibility verification.
 
 The research references informed the composition; external source code, fonts from those repositories, and their artwork were not copied into this project.

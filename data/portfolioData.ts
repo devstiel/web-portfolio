@@ -5,10 +5,10 @@ export const profile = {
   email: "devy.reliani.s@gmail.com",
   disciplines: ["Product QA", "Business analysis", "Creative work"],
   introduction:
-    "I’m Devy, a Computer Science graduate from ITS. I test digital products, make sense of data, and help creative teams turn ideas into things people can use and enjoy.",
+    "I test retail products at Sampoerna, build reports from complex data, and draw illustrations in between.",
   about: [
-    "I’m a Computer Science graduate from ITS with experience in product QA, business analysis, and creative team leadership. At Sampoerna, I translate requirements into test cases for AYO Kasir and MyAYO. At PLN UP3 Bekasi, I worked on EV-charging performance reporting and operational analysis.",
-    "My creative work includes leading the ITS social media team, supporting robotics communications, and illustrating a holiday campaign for Team Liquid. Across these roles, I’ve worked with teams to turn requirements and ideas into test plans, reports, and visual work.",
+    "I studied Computer Science at ITS, where I also illustrated campus stories and led the social media team. Alongside the artwork, I built the spreadsheets we used to plan posts and review performance.",
+    "At PLN, my audience was a management team tracking EV charging across Bekasi. At Sampoerna, I walk business and support teams through test results.",
   ],
   resume: "/devy-relliani-saffiyah-cv.pdf",
   socials: [
@@ -35,7 +35,6 @@ export interface Work {
   tools: string[];
   facts: { value: string; label: string }[];
   sections: { title: string; paragraphs: string[] }[];
-  note: string;
 }
 
 export const works: Work[] = [
@@ -48,7 +47,7 @@ export const works: Work[] = [
     theme: "qa",
     title: "AYO Kasir & MyAYO product QA",
     summary:
-      "Turning product requirements into test cases for AYO Kasir and MyAYO, and helping teams make informed release decisions.",
+      "I write test cases and lead integration demos for two retail products. I also wrote the team’s B2C testing guide.",
     role: "Product Quality Assurance Intern",
     period: "May 2026 — Present",
     tools: ["Requirements analysis", "Test cases", "SIT", "Confluence", "n8n"],
@@ -78,7 +77,6 @@ export const works: Work[] = [
         ],
       },
     ],
-    note: "This overview describes my role and deliverables. Internal test cases, product screens, and release information are not reproduced here.",
   },
   {
     slug: "pln-business-analysis",
@@ -89,7 +87,7 @@ export const works: Work[] = [
     theme: "analytics",
     title: "EV-charging performance reporting",
     summary:
-      "Bringing EV-charging transactions and operational data together for performance reporting and business planning.",
+      "I built an executive report covering 39,349 charging transactions across 12 locations in Bekasi.",
     role: "Business Analyst Intern",
     period: "September — December 2025",
     tools: [
@@ -124,7 +122,6 @@ export const works: Work[] = [
         ],
       },
     ],
-    note: "Original reporting artwork from my portfolio. The cover shows the November 2025 snapshot; the 39,349-transaction scope above comes from December. Both snapshots are included in the gallery.",
   },
   {
     slug: "its-social-media",
@@ -135,7 +132,7 @@ export const works: Work[] = [
     theme: "creative",
     title: "ITS social media leadership",
     summary:
-      "Leading a team of 21 social media specialists across five platforms, from content planning to performance reviews.",
+      "I led 21 specialists across five platforms. Our audience grew 16.75% year over year.",
     role: "Lead Social Media Specialist · Contract",
     period: "December 2024 — December 2025",
     tools: [
@@ -171,7 +168,6 @@ export const works: Work[] = [
         ],
       },
     ],
-    note: "Original ITS illustrations from my creative portfolio, arranged for this cover. The artwork spans my broader ITS involvement; the leadership outcomes above belong to the team.",
   },
   {
     slug: "team-liquid-holiday",
@@ -217,7 +213,6 @@ export const works: Work[] = [
         ],
       },
     ],
-    note: "The cover is a typographic introduction to the commission. The original Team Liquid campaign illustrations are not displayed here.",
   },
 ];
 
@@ -310,7 +305,7 @@ export const certifications = [
 ];
 
 export const siteMetadata = {
-  title: "Devy Relliani — Product, analysis & creative work",
+  title: "Devy Relliani — Product QA & business analysis",
   description:
     "The portfolio of Devy Relliani Saffiyah. Selected work in product QA at Sampoerna, business analysis at PLN, creative leadership at ITS, and illustration for Team Liquid.",
   author: profile.name,

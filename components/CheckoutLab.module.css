@@ -1,0 +1,76 @@
+.lab {
+  background: var(--white);
+  color: var(--ink);
+  border-radius: 0.85rem;
+  padding: clamp(1rem, 2.4vw, 2rem);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  container-type: inline-size;
+}
+.label {
+  color: var(--accent);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.rule {
+  margin-block: 0.5rem 1.2rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.45rem;
+}
+.options button {
+  padding: 0.65rem 0;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  font-size: 0.88rem;
+}
+.options button[aria-pressed="true"] {
+  background: var(--panel);
+  border-color: var(--accent);
+  color: var(--accent-edge);
+}
+.options strong {
+  display: block;
+}
+.lab button:focus-visible {
+  outline-offset: 2px;
+}
+.lab button:hover {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.run {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 0;
+  border-radius: 0.45rem;
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+  margin-block: 1rem;
+}
+.run:hover {
+  background: var(--accent-edge);
+}
+.lab [role="status"] {
+  border-top: 1px dashed var(--line);
+  padding-top: 0.9rem;
+}
+@container (max-width: 305px) {
+  .options {
+    grid-template-columns: 1fr;
+  }
+  .options button {
+    display: flex;
+    justify-content: space-between;
+    padding-inline: 0.8rem;
+  }
+}
